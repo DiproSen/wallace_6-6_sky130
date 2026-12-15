@@ -1,6 +1,6 @@
 # 6×6 Unsigned Wallace-Tree Multiplier — Schematic to Verified Layout (SkyWater sky130)
 
-**Course project, EE5311 Digital Integrated Circuits, IIT Madras (Oct–Nov 2026)**
+**Course project, EE5311 Digital Integrated Circuits, IIT Madras (Oct–Nov 2026)**<br>
 **Author:** Dipro Sen (EE26M064)
 
 A full-custom 6×6 unsigned multiplier taken through the complete flow: schematic and test-bench, layout, DRC, LVS, parasitic extraction, and pre- and post-layout delay measurement.
@@ -14,13 +14,13 @@ A full-custom 6×6 unsigned multiplier taken through the complete flow: schemati
 | Item | Result | Evidence |
 |---|---|---|
 | Transistor count | **1,006** (34 FA, 36 NAND2, 23 INV) | [LVS output](#3-layout-versus-schematic-netgen) |
-| Magic DRC | **0 errors** | [`verification/drc/`](verification/drc/), [screenshot](#2-design-rule-check-magic) |
-| LVS (Netgen) | **Circuits match uniquely** — 1,006 devices, 517 nets | [`verification/lvs/`](verification/lvs/), [screenshot](#3-layout-versus-schematic-netgen) |
-| Exhaustive logic check | **4,096 / 4,096 input pairs correct, 0 mismatches** | [checking script](verification/exhaustive_test/check_multiplier.py), report §4.1 |
+| Magic DRC | **0 errors** | [screenshot](#2-design-rule-check-magic) |
+| LVS (Netgen) | **Circuits match uniquely** — 1,006 devices, 517 nets | [`comp.out`](verification/lvs/comp.out), [screenshot](#3-layout-versus-schematic-netgen) |
+| Exhaustive logic check (pre- **and** post-layout netlists) | **4,096 / 4,096 input pairs correct, 0 mismatches** | [script](verification/exhaustive_test/check_multiplier.py) |
 | Delay to MSB (P11), pre-layout | **1.27 ns** (mean of rise/fall) | [ngspice output](#delay-pre--vs-post-layout) |
 | Delay to MSB (P11), post-layout | **2.22 ns** (+74% from extracted R, C) | [ngspice output](#delay-pre--vs-post-layout) |
 
-Technology: SkyWater sky130, VDD = 1.8 V, typical corner, 27 °C
+Technology: SkyWater sky130, VDD = 1.8 V, typical corner, 27 °C<br>
 Tools: xschem, ngspice, Magic (layout, extraction, DRC), KLayout, Netgen (LVS)
 
 ---
@@ -78,11 +78,12 @@ a5..a0, b5..b0 → 36 × NAND2 → Stage 1 (12 FA) → Stage 2 (8 FA) → Stage 
 ![LVS match](images/lvs_match.png)
 
 ### 4. Exhaustive logic-level check
-The hierarchical netlist was parsed and every net was evaluated for all 64 × 64 = 4,096 input pairs. The 12 outputs were compared with A × B.
+Both the schematic netlist and the **post-layout extracted netlist** (with 2,900 parasitic wire resistors) were checked for all 64 × 64 = 4,096 input pairs, and the 12 outputs were compared with A × B.
 
-| Input pairs checked | Mismatches | Gates evaluated |
-|---|---|---|
-| 4,096 | **0** | 126 |
+| Netlist | Transistors | Input pairs | Mismatches | Shorts / floating outputs |
+|---|---|---|---|---|
+| `absolute_final.spice` (schematic) | 1,006 | 4,096 | **0** | 0 |
+| `absolute_final_extracted.spice` (layout) | 1,006 | 4,096 | **0** | 0 |
 
 Script: [`verification/exhaustive_test/check_multiplier.py`](verification/exhaustive_test/check_multiplier.py). It flattens the netlist to its 1,006 transistors, evaluates every input pair at switch level, and also checks that no output is ever shorted or floating.
 
@@ -116,12 +117,11 @@ The critical path runs from a1/b3 through one NAND2, three Wallace sum stages an
 
 ```
 ├── report/            Final project report (PDF)
-├── schematic/         xschem schematics and symbols (.sch, .sym)
-├── layout/            Magic / GDS layout (absolute_final.gds)
+├── schematic/         xschem schematics (.sch)
+├── layout/            GDS layout (absolute_final.gds)
 ├── netlist/           Pre-layout and extracted SPICE netlists
-├── simulation/        ngspice test-bench and delay measurement outputs
+├── simulation/        ngspice test-bench
 ├── verification/
-│   ├── drc/           Magic DRC report
 │   ├── lvs/           Netgen comp.out
 │   └── exhaustive_test/  Exhaustive logic-check script
 └── images/            Figures used in this README
@@ -137,11 +137,10 @@ magic -dnull -noconsole -rcfile $PDK_ROOT/sky130A/libs.tech/magic/sky130A.magicr
 #   then in Magic: drc check; drc count
 
 # LVS
-netgen -batch lvs "netlist/absolute_final_extracted.spice <top_cell>" "netlist/absolute_final.spice <top_cell>" \
+netgen -batch lvs "netlist/absolute_final_extracted.spice absolute_final" "netlist/absolute_final.spice absolute_final" \
        $PDK_ROOT/sky130A/libs.tech/netgen/sky130A_setup.tcl verification/lvs/comp.out
 
-# Post-layout delay
-ngspice simulation/testbench_post_layout.spice
+# Post-layout delay: .control block listed in Appendix B of the report
 
 # Exhaustive logic check
 python3 verification/exhaustive_test/check_multiplier.py netlist/absolute_final.spice
