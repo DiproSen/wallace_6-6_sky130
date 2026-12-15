@@ -1,0 +1,154 @@
+** sch_path: /home/student/ee5311/final_project_rev/absolute_final.sch
+
+* expanding   symbol:  fa.sym # of pins=7
+** sym_path: /home/student/ee5311/final_project_rev/fa.sym
+** sch_path: /home/student/ee5311/final_project_rev/fa.sch
+.subckt fa DVDD DGND A B CIN COUTB SUMB
+*.PININFO COUTB:O CIN:I DVDD:B DGND:B SUMB:O B:I A:I
+XM3 SUMB CIN net4 DGND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+XM1 net2 A DVDD DVDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.42 nf=1
+XM2 net1 B net2 DVDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.42 nf=1
+XM4 SUMB CIN net1 DVDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.42 nf=1
+XM5 net4 B net3 DGND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+XM6 net3 A DGND DGND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+XM7 net5 A DVDD DVDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.42 nf=1
+XM8 net5 B DVDD DVDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.42 nf=1
+XM9 net5 CIN DVDD DVDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.42 nf=1
+XM10 SUMB COUTB net5 DVDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.42 nf=1
+XM11 net6 A DGND DGND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+XM12 net6 B DGND DGND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+XM13 net6 CIN DGND DGND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+XM14 SUMB COUTB net6 DGND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+XM15 COUTB CIN net10 DGND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+XM16 net7 A DVDD DVDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.42 nf=1
+XM17 COUTB B net7 DVDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.42 nf=1
+XM18 COUTB CIN net9 DVDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.42 nf=1
+XM19 COUTB B net8 DGND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+XM20 net8 A DGND DGND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+XM21 net9 A DVDD DVDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.42 nf=1
+XM22 net9 B DVDD DVDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.42 nf=1
+XM23 net10 A DGND DGND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+XM24 net10 B DGND DGND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+.ends
+
+* expanding   symbol:  nand2.sym # of pins=5
+** sym_path: /home/student/ee5311/final_project_rev/nand2.sym
+** sch_path: /home/student/ee5311/final_project_rev/nand2.sch
+.subckt nand2 DVDD A B Y DGND
+*.PININFO Y:O B:I DVDD:B DGND:B A:I
+XM2 Y A DVDD DVDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.00 nf=1
+XM1 Y B net1 DGND sky130_fd_pr__nfet_01v8 L=0.15 W=0.65 nf=1
+
+
+
+* expanding   symbol:  inv.sym # of pins=4
+** sym_path: /home/student/ee5311/final_project_rev/inv.sym
+** sch_path: /home/student/ee5311/final_project_rev/inv.sch
+.subckt inv A Y DVDD DGND
+*.PININFO Y:O A:I DVDD:B DGND:B
+XM2 Y A DVDD DVDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.00 nf=1
+XM1 Y A DGND DGND sky130_fd_pr__nfet_01v8 L=0.15 W=0.65 nf=1
+.ends
+
+
+.subckt absolute_final p00 DVDD a0 b3 b4 b0 b2 b1 b5 a1 a2 a3 a4 a5 DGND s1 s19 z6 z4 z2 z10 z8 z7 z5 z11 z9
+*.PININFO s19:O DVDD:B DGND:B DVDD:B DGND:B s1:O DGND:B DVDD:B DGND:B DVDD:B DVDD:B DGND:B a0:I a1:I a2:I a3:I a4:I a5:I b0:I b1:I
+*+ b2:I b3:I b4:I b5:I p00:O DVDD:B DGND:B z4:O z5:O z6:O z7:O z8:O z9:O z10:O z11:O z2:O
+x1 DVDD DGND s10 s18 c16 c22 s23 fa
+x2 DVDD DGND s9 s17 c15 c21 s22 fa
+x3 DVDD DGND c9 s11 c17 c23 s24 fa
+x4 DVDD DGND s7 s16 c14 c20 s21 fa
+x5 DVDD DGND c10 s12 DVDD c24 s25 fa
+x6 DVDD DGND c13 s15 DVDD c19 s20 fa
+x7 DVDD DGND c11 p55 DVDD c25 s26 fa
+x8 DVDD DGND c12 s14 DVDD c18 s19 fa
+x9 DVDD DGND s5 s4 c2 c14 s15 fa
+x10 DVDD DGND c4 s6 c3 c15 s16 fa
+x11 DVDD DGND c0 s2 DGND c12 s13 fa
+x12 DVDD DGND s3 c1 p03 c13 s14 fa
+x13 DVDD DGND c6 s8 c5 c16 s17 fa
+x14 DVDD DGND c8 c7 p52 c17 s18 fa
+x15 DVDD DGND p10 p01 DVDD c0 s1 fa
+x16 DVDD DGND p20 p11 p02 c1 s2 fa
+x17 DVDD DGND p30 p21 p12 c2 s3 fa
+x18 DVDD DGND p40 p31 p22 c3 s4 fa
+x19 DVDD DGND p50 p41 p32 c5 s6 fa
+x20 DVDD DGND p51 p42 DVDD c7 s8 fa
+x21 DVDD DGND p13 p04 DVDD c4 s5 fa
+x22 DVDD DGND p23 p14 p05 c6 net1 fa
+x23 DVDD DGND p33 p24 p15 c8 net2 fa
+x24 DVDD DGND p43 p34 p25 net10 net3 fa
+x25 DVDD DGND p53 p44 p35 net5 net4 fa
+x26 DVDD DGND p54 p45 DVDD net11 net6 fa
+x27 DVDD a2 b0 p20 DGND nand2
+x28 DVDD a2 b1 p21 DGND nand2
+x29 DVDD a2 b2 p22 DGND nand2
+x30 DVDD a2 b3 p23 DGND nand2
+x31 DVDD a2 b4 p24 DGND nand2
+x32 DVDD a2 b5 p25 DGND nand2
+x33 DVDD a3 b0 p30 DGND nand2
+x34 DVDD a3 b1 p31 DGND nand2
+x35 DVDD a3 b2 p32 DGND nand2
+x36 DVDD a3 b3 p33 DGND nand2
+x37 DVDD a3 b4 p34 DGND nand2
+x38 DVDD a3 b5 p35 DGND nand2
+x39 DVDD a4 b0 p40 DGND nand2
+x40 DVDD a4 b1 p41 DGND nand2
+x41 DVDD a4 b2 p42 DGND nand2
+x42 DVDD a4 b3 p43 DGND nand2
+x43 DVDD a4 b4 p44 DGND nand2
+x44 DVDD a4 b5 p45 DGND nand2
+x45 DVDD a5 b0 p50 DGND nand2
+x46 DVDD a5 b1 p51 DGND nand2
+x47 DVDD a5 b2 net9 DGND nand2
+x48 DVDD a5 b3 p53 DGND nand2
+x49 DVDD a5 b4 p54 DGND nand2
+x50 DVDD a5 b5 p55 DGND nand2
+x51 DVDD a1 b0 p10 DGND nand2
+x52 DVDD a1 b1 p11 DGND nand2
+x53 DVDD a1 b2 p12 DGND nand2
+x54 DVDD a1 b3 p13 DGND nand2
+x55 DVDD a1 b4 p14 DGND nand2
+x56 DVDD a1 b5 p15 DGND nand2
+x57 DVDD a0 b0 net7 DGND nand2
+x58 DVDD a0 b1 p01 DGND nand2
+x59 DVDD a0 b2 p02 DGND nand2
+x60 DVDD a0 b3 net8 DGND nand2
+x61 DVDD a0 b4 p04 DGND nand2
+x62 DVDD a0 b5 p05 DGND nand2
+x63 net7 p00 DVDD DGND inv
+x64 net9 p52 DVDD DGND inv
+x66 net1 s7 DVDD DGND inv
+x67 net8 p03 DVDD DGND inv
+x68 net2 s9 DVDD DGND inv
+x69 net3 s10 DVDD DGND inv
+x70 net10 c9 DVDD DGND inv
+x71 net5 c10 DVDD DGND inv
+x72 net4 s11 DVDD DGND inv
+x73 net6 s12 DVDD DGND inv
+x74 net11 c11 DVDD DGND inv
+xmf1 DVDD DGND s20 c18 DGND net12 net13 fa
+xmi1 net13 z4 DVDD DGND inv
+xmf2 DVDD DGND net15 net16 net12 net14 z5 fa
+xmi2 s21 net15 DVDD DGND inv
+xmi3 c19 net16 DVDD DGND inv
+xmf3 DVDD DGND s22 c20 net14 net17 net18 fa
+xmi4 net18 z6 DVDD DGND inv
+xmf4 DVDD DGND net20 net21 net17 net19 z7 fa
+xmi5 s23 net20 DVDD DGND inv
+xmi6 c21 net21 DVDD DGND inv
+xmf5 DVDD DGND s24 c22 net19 net22 net23 fa
+xmi7 net23 z8 DVDD DGND inv
+xmf6 DVDD DGND net25 net26 net22 net24 z9 fa
+xmi8 s25 net25 DVDD DGND inv
+xmi9 c23 net26 DVDD DGND inv
+xmf7 DVDD DGND s26 c24 net24 net27 net28 fa
+xmi10 net28 z10 DVDD DGND inv
+xmf8 DVDD DGND net30 DVDD net27 net29 z11 fa
+xmi11 c25 net30 DVDD DGND inv
+xmi12 s13 z2 DVDD DGND inv
+.ends
+XM3 net1 A DGND DGND sky130_fd_pr__nfet_01v8 L=0.15 W=0.65 nf=1
+XM7 Y B DVDD DVDD sky130_fd_pr__pfet_01v8 L=0.15 W=1.00 nf=1
+.ends
+
