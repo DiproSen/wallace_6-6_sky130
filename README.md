@@ -16,7 +16,7 @@ A full-custom 6×6 unsigned multiplier taken through the complete flow: schemati
 | Transistor count | **1,006** (34 FA, 36 NAND2, 23 INV) | [LVS output](#3-layout-versus-schematic-netgen) |
 | Magic DRC | **0 errors** | [`verification/drc/`](verification/drc/), [screenshot](#2-design-rule-check-magic) |
 | LVS (Netgen) | **Circuits match uniquely** — 1,006 devices, 517 nets | [`verification/lvs/`](verification/lvs/), [screenshot](#3-layout-versus-schematic-netgen) |
-| Exhaustive logic check | **4,096 / 4,096 input pairs correct, 0 mismatches** | [`verification/exhaustive_test/`](verification/exhaustive_test/) |
+| Exhaustive logic check | **4,096 / 4,096 input pairs correct, 0 mismatches** | [checking script](verification/exhaustive_test/check_multiplier.py), report §4.1 |
 | Delay to MSB (P11), pre-layout | **1.27 ns** (mean of rise/fall) | [ngspice output](#delay-pre--vs-post-layout) |
 | Delay to MSB (P11), post-layout | **2.22 ns** (+74% from extracted R, C) | [ngspice output](#delay-pre--vs-post-layout) |
 
@@ -84,7 +84,7 @@ The hierarchical netlist was parsed and every net was evaluated for all 64 × 64
 |---|---|---|
 | 4,096 | **0** | 126 |
 
-Script and log: [`verification/exhaustive_test/`](verification/exhaustive_test/)
+Script: [`verification/exhaustive_test/check_multiplier.py`](verification/exhaustive_test/check_multiplier.py). It flattens the netlist to its 1,006 transistors, evaluates every input pair at switch level, and also checks that no output is ever shorted or floating.
 
 ---
 
@@ -123,7 +123,7 @@ The critical path runs from a1/b3 through one NAND2, three Wallace sum stages an
 ├── verification/
 │   ├── drc/           Magic DRC report
 │   ├── lvs/           Netgen comp.out
-│   └── exhaustive_test/  Logic-check script and its log
+│   └── exhaustive_test/  Exhaustive logic-check script
 └── images/            Figures used in this README
 ```
 
@@ -144,7 +144,7 @@ netgen -batch lvs "netlist/absolute_final_extracted.spice <top_cell>" "netlist/a
 ngspice simulation/testbench_post_layout.spice
 
 # Exhaustive logic check
-python3 verification/exhaustive_test/<script_name>.py netlist/absolute_final.spice
+python3 verification/exhaustive_test/check_multiplier.py netlist/absolute_final.spice
 ```
 
 ## Possible improvements
